@@ -33,8 +33,8 @@ Away +0.25 at 1:1 — the 0.0 half pushes, the +0.5 half wins: half-win.
 | `totals` | `over` / `under` + `line` + `totalGoals` | 2.75 splits into 2.5 / 3.0. |
 | `1x2` | `home-win` / `draw` / `away-win` | No line. |
 | `draw-no-bet` | `home` / `away` | Draw = push. |
-| `double-chance` | `home-draw` / `home-away` / `draw-away` | Two of three outcomes win. |
-| `parlay` | `legs[]` (each leg a full ticket) | Combined odds multiply; a push leg ⇒ parlay push; any losing leg with no push ⇒ loss. Enter every leg result to settle. |
+| `double-chance` | `double-1x` / `double-12` / `double-x2` | Two of three outcomes win. (These are the live engine's side names; verified 2026-12-30.) |
+| `parlay` | `legs[]` (each leg a full ticket) | Combined odds multiply. **Live-engine behaviour (verified 2026-12-30):** the API settles a parlay only when every leg is entered with its result in the *top-level* fields — `legs[]` alone returns `{"state":"push","note":"legs pending: enter each leg result to settle"}` with `combinedOdds` still computed. The offline libraries in `sdk/` settle fully-settled legs locally (any loss sinks it unless a leg pushes, per the rule below); use the API when you need the live engine's exact response shape. |
 
 ## Fixed test vectors (verified against engine v1.2.2, 2026-12-30)
 

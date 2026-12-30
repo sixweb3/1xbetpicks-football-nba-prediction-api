@@ -70,8 +70,10 @@ export function settleDrawNoBet(side, homeScore, awayScore, odds, stake = 1) {
 }
 
 export function settleDoubleChance(side, homeScore, awayScore, odds, stake = 1) {
+  // Live-engine side names (verified 2026-12-30): double-1x | double-12 | double-x2
   const o = homeScore > awayScore ? "home" : homeScore === awayScore ? "draw" : "away";
-  const covered = { "home-draw": ["home", "draw"], "draw-away": ["draw", "away"], "home-away": ["home", "away"] }[side];
+  const covered = { "double-1x": ["home", "draw"], "double-x2": ["draw", "away"], "double-12": ["home", "away"] }[side];
+  if (!covered) throw new Error(`invalid double-chance side: ${side} (use double-1x|double-12|double-x2)`);
   return result(covered.includes(o) ? "full-win" : "full-loss", odds, stake);
 }
 

@@ -130,11 +130,15 @@ def settle_draw_no_bet(side, home_score, away_score, odds, stake=1.0):
 
 
 def settle_double_chance(side, home_score, away_score, odds, stake=1.0):
-    outcomes = {"home"} if home_score > away_score else (
-        {"draw"} if home_score == away_score else {"away"})
-    covered = {"home-draw": {"home", "draw"}, "draw-away": {"draw", "away"},
-               "home-away": {"home", "away"}}[side]
-    return _result("full-win" if outcomes & covered else "full-loss", odds, stake)
+    # Live-engine side names (verified 2026-12-30): double-1x | double-12 | double-x2
+    o = "home" if home_score > away_score else (
+        "draw" if home_score == away_score else "away")
+    covered = {"double-1x": {"home", "draw"}, "double-x2": {"draw", "away"},
+               "double-12": {"home", "away"}}
+    if side not in covered:
+        raise ValueError(
+            f"double-chance side must be double-1x, double-12 or double-x2 (got {side!r})")
+    return _result("full-win" if o in covered[side] else "full-loss", odds, stake)
 
 
 def settle_parlay(legs, stake=1.0):

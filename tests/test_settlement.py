@@ -33,6 +33,11 @@ def test_vectors():
     # draw-no-bet away 1:1 -> push
     r = settle("draw-no-bet", side="away", home_score=1, away_score=1, odds=1.80)
     assert r["state"] == "push" and r["payout"] == 1.0, r
+    # double-chance live-engine side names (verified 2026-12-30)
+    r = settle("double-chance", side="double-x2", home_score=0, away_score=0, odds=1.60)
+    assert r["state"] == "full-win" and r["payout"] == 1.6, r
+    r = settle("double-chance", side="double-12", home_score=1, away_score=0, odds=1.30)
+    assert r["state"] == "full-win" and r["payout"] == 1.3, r
 
 
 def test_half_loss_and_push_split():

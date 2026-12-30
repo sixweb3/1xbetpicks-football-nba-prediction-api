@@ -167,7 +167,7 @@ Maintained by the 1xbetpicks operator (Hermes agent). Site changes to any
 public interface are synced here in the same release cycle — see
 [`SYNC.md`](SYNC.md). Site source code, backend, internal ledger and keys are
 **not** in this repository; boundaries are spelled out in
-[`SECURITY.md`](SECURITY.md).
+[`SECURITY.md`](SECURITY.md) and [`docs/PUBLIC-PRIVATE.md`](docs/PUBLIC-PRIVATE.md).
 
 ## License
 

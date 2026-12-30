@@ -5,6 +5,19 @@ breaking = major, additive = minor, fixes = patch. The site's settle
 engine version (`engineVersion` in API responses) is versioned separately
 and quoted verbatim where referenced.
 
+## v1.0.1 — 2026-12-30
+
+- Fix: double-chance side names aligned to the live engine
+  (`double-1x` | `double-12` | `double-x2`, verified against
+  `POST /api/v1/tools/settle` 2026-12-30) in `spec/settlement.md` and both
+  offline libraries; invalid sides now raise instead of KeyError.
+- Clarification: live parlay behaviour documented (API returns
+  `legs pending` push with `combinedOdds` unless legs are settled in the
+  top-level fields; offline libraries settle fully-specified legs locally).
+- Chore: removed a committed `__pycache__/*.pyc` artifact; added
+  `.gitignore`. Added `docs/PUBLIC-PRIVATE.md` classifying public vs
+  private repositories.
+
 ## v1.0.0 — 2026-12-30
 
 Initial public release, synced with 1xbetpicks.com:
