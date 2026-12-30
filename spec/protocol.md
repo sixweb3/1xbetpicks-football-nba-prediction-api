@@ -42,6 +42,7 @@ Base: `https://1xbetpicks.com/api/v1`
 | `GET /tools/ledger?from=&to=&pool=&market=&team=&settlement=&limit=` | Settled ledger rows, pools separate |
 | `GET /ledger/anchors?date=` | Weekly anchor batches (see anchors spec) |
 | `GET /ledger/verify?id=` | One record vs its anchor |
+| `GET /ledger/verify?path=/full/page/` | Same check by path — the path must include leading and trailing slashes; a bare slug returns `not_found` (verified live 2026-12-31) |
 
 `POST /api/v1/ingest` is the operator's publishing pipeline (secret header).
 It is **not** part of this protocol — do not call it.
@@ -61,7 +62,9 @@ Ready-made client config: [`../examples/mcp.json`](../examples/mcp.json).
 Primary method `message/send`: `params.message.parts[0]` is a text part
 (`kind: "text"`) holding a JSON skill call; the result is a Message whose
 text part is the JSON reply. Plain (non-JSON) text is treated as a search
-query. Skills mirror the MCP tools. Legacy A2A 0.2 `tasks/send` /
+query. Skills mirror the MCP tools, with one naming difference: the A2A
+verify skill is `verify_prediction`, while the MCP tool is
+`verify_prediction_record`. Legacy A2A 0.2 `tasks/send` /
 `tasks/get` / `tasks/cancel` are also accepted. JSON-RPC errors:
 -32601 method not found, -32602 invalid params / unknown skill,
 -32001 task not found, -32003 task not cancellable, -32005 unsupported.

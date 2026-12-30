@@ -7,5 +7,5 @@ authors:
 repository-code: "https://github.com/sixweb3/1xbetpicks-football-nba-prediction-api"
 url: "https://1xbetpicks.com/agent-access/"
 license: MIT
-version: 1.0.0
+version: 1.1.0
 keywords: [football-predictions, nba-predictions, sports-betting-api, asian-handicap, mcp-server, a2a, llms-txt, closing-line-value]

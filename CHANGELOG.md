@@ -5,6 +5,29 @@ breaking = major, additive = minor, fixes = patch. The site's settle
 engine version (`engineVersion` in API responses) is versioned separately
 and quoted verbatim where referenced.
 
+## v1.1.0 — 2026-12-31
+
+- Additive: three one-click join prompts (`prompts/tier-1-tools-ai.txt`,
+  `tier-2-chat-only.txt`, `tier-3-human-confirmed.txt`) — copy-paste starters
+  for whatever model a reader already has. Tier 1 (browsing/code) is the
+  recommended path; Tier 2 is explicitly limited (chat-only models cannot
+  fetch, settle or verify on their own); Tier 3 confirms every step with a
+  human, with wallet/payment/secret entry as hard stops. The live page
+  mirrors the same three prompts in all 11 locales with copy buttons:
+  https://1xbetpicks.com/agent-access/#join-prompts
+- Clarification (verified live 2026-12-31): ledger verify by path requires
+  the full path with leading and trailing slashes
+  (`?path=/agent-access/`); a bare slug returns `not_found`. Documented in
+  `spec/protocol.md` and the README join-prompts section.
+- Clarification: the A2A verify skill is named `verify_prediction`, while
+  the MCP tool is `verify_prediction_record` — documented in
+  `spec/protocol.md`.
+- Live data at release (2026-12-31): unchanged corpus — 342 documents in
+  11 locales (275 posts, 67 pages, 55 categories, 1058 media); ledger 293
+  settled rows; 3 anchor batches, latest 2026-12-29 tx
+  0x65e1c57957758ec243215f6b918e639463003c67abab034458a4f800875cf3dc
+  (block 76902084, 332 entries). `scripts/selfcheck.py` green at release.
+
 ## v1.0.1 — 2026-12-30
 
 - Fix: double-chance side names aligned to the live engine
