@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "1xbetpicks Football & NBA Predictions API — Open Protocol, Methodology and Tools"
+message: "If you use this protocol or cite the ledger data, please cite it."
+type: software
+authors:
+  - name: "1xbetpicks.com"
+repository-code: "https://github.com/sixweb3/1xbetpicks-football-nba-prediction-api"
+url: "https://1xbetpicks.com/agent-access/"
+license: MIT
+version: 1.0.0
+keywords: [football-predictions, nba-predictions, sports-betting-api, asian-handicap, mcp-server, a2a, llms-txt, closing-line-value]

@@ -1,0 +1,28 @@
+# Changelog
+
+Semantic versioning for this repository's protocol contract:
+breaking = major, additive = minor, fixes = patch. The site's settle
+engine version (`engineVersion` in API responses) is versioned separately
+and quoted verbatim where referenced.
+
+## v1.0.0 — 2026-12-30
+
+Initial public release, synced with 1xbetpicks.com:
+
+- Protocol spec: skill.md, REST (`/api/v1`), MCP (7 tools), A2A 1.0,
+  OpenAPI 3.1 snapshot, llms.txt / per-locale indexes, markdown sitemaps,
+  per-page `.md` views. All reads key-free.
+- Methodology (public layer): six-step pick flow, four-side testing,
+  three-pool separation (formal `tracked` / directional / internal never
+  published), de-vigged probability, closing line value rules.
+- Settlement spec: five states, quarter-line splits, fixed test vectors
+  verified against engine v1.2.2 on 2026-12-30.
+- Anchors spec: weekly Merkle batches on Base (8453), schema
+  `1xbetpicks-anchor/v1`, entry-hash formula, verify statuses.
+- Tools: JS/Python minimal SDKs, REST quickstart, MCP client config,
+  self-check script (`scripts/selfcheck.py`).
+- Live data at release (2026-12-30): 342 documents in 11 locales
+  (275 posts, 67 pages, 55 categories, 1058 media); ledger 293 settled
+  rows (89 formal, 204 directional); 3 anchor batches, latest 2026-12-29
+  tx 0x65e1c57957758ec243215f6b918e639463003c67abab034458a4f800875cf3dc
+  (block 76902084, 332 entries).
